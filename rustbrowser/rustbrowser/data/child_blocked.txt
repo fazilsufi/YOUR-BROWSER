@@ -1,0 +1,26 @@
+# Extra sites blocked ONLY while Child Safety Mode is on.
+# Extend via <config dir>/blocklists/child.txt
+# Gambling
+bet365.com
+draftkings.com
+fanduel.com
+pokerstars.com
+888casino.com
+williamhill.com
+betway.com
+stake.com
+# Dating / anonymous chat
+tinder.com
+bumble.com
+okcupid.com
+match.com
+ashleymadison.com
+omegle.com
+chatroulette.com
+ome.tv
+# Unmoderated boards / mature social
+4chan.org
+4channel.org
+8kun.top
+kiwifarms.net
+reddit.com

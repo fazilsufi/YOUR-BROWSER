@@ -1,0 +1,121 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+:root{--bg:#0d0f15;--bg2:#151824;--bg3:#1d2132;--line:#272c40;--fg:#eceef7;--mut:#8b92ab;--acc:#7c5cff;--acc2:#00d4ff;--ok:#2ee59d;--warn:#ffb020;--bad:#ff5c7a}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-user-select:none;user-select:none}
+html,body{height:100%;overflow:hidden;background:var(--bg);color:var(--fg);font:13px/1.2 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+body{display:flex;flex-direction:column;position:relative;border-bottom:1px solid var(--line)}
+body.child{--acc:#2ee59d;--acc2:#ffd23f}
+#tabs{height:40px;display:flex;align-items:flex-end;gap:4px;padding:6px 8px 0;background:var(--bg)}
+.tab{position:relative;flex:0 1 210px;min-width:60px;height:32px;display:flex;align-items:center;gap:8px;padding:0 8px 0 12px;border-radius:10px 10px 0 0;background:transparent;color:var(--mut);cursor:default;transition:background .15s,color .15s}
+.tab:hover{background:var(--bg2);color:var(--fg)}
+.tab.active{background:var(--bg3);color:var(--fg)}
+.tab.active::after{content:"";position:absolute;left:12px;right:12px;bottom:0;height:2px;border-radius:2px;background:linear-gradient(90deg,var(--acc),var(--acc2))}
+.dot{flex:none;width:8px;height:8px;border-radius:50%}
+.tt{flex:1;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.x{flex:none;width:18px;height:18px;border-radius:50%;border:0;background:transparent;color:inherit;font-size:13px;line-height:18px;cursor:pointer;opacity:.6}
+.x:hover{background:rgba(255,255,255,.12);opacity:1}
+#new{flex:none;width:28px;height:28px;margin:0 0 2px 2px;border:0;border-radius:8px;background:transparent;color:var(--mut);font-size:18px;cursor:pointer}
+#new:hover{background:var(--bg2);color:var(--fg)}
+#bar{height:52px;display:flex;align-items:center;gap:6px;padding:0 10px;background:var(--bg3);position:relative}
+.btn{flex:none;width:32px;height:32px;border:0;border-radius:9px;background:transparent;color:var(--fg);cursor:pointer;display:grid;place-items:center;transition:background .15s,transform .1s}
+.btn:hover{background:rgba(255,255,255,.09)}.btn:active{transform:scale(.92)}
+.btn svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#omni{flex:1;height:34px;display:flex;align-items:center;gap:8px;padding:0 12px;border-radius:17px;background:var(--bg);border:1px solid var(--line);transition:border-color .15s,box-shadow .15s}
+#omni:focus-within{border-color:var(--acc);box-shadow:0 0 0 3px rgba(124,92,255,.22)}
+body.child #omni:focus-within{box-shadow:0 0 0 3px rgba(46,229,157,.2)}
+#lock{flex:none;width:14px;height:14px;stroke:var(--ok);fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+#url{flex:1;min-width:0;border:0;outline:0;background:transparent;color:var(--fg);font:inherit;font-size:13.5px;-webkit-user-select:text;user-select:text}
+#url::placeholder{color:var(--mut)}
+.chip{flex:none;height:30px;padding:0 11px;border:1px solid var(--line);border-radius:15px;background:var(--bg);color:var(--mut);display:flex;align-items:center;gap:6px;cursor:pointer;font-size:12px;transition:all .15s}
+.chip:hover{color:var(--fg);border-color:#3a4160}
+.chip svg{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#shield.on{color:var(--fg)}#shield b{color:var(--acc2);font-weight:600}
+#kid.on{color:#07140e;background:linear-gradient(135deg,var(--acc),var(--acc2));border-color:transparent;font-weight:600}
+#prog{position:absolute;left:0;bottom:-1px;height:2px;width:100%;overflow:hidden;opacity:0;transition:opacity .2s}
+#prog.on{opacity:1}
+#prog::before{content:"";position:absolute;inset:0;width:35%;background:linear-gradient(90deg,transparent,var(--acc),var(--acc2),transparent);animation:slide 1s infinite ease-in-out}
+@keyframes slide{from{transform:translateX(-100%)}to{transform:translateX(300%)}}
+#pin{position:absolute;inset:0;display:none;align-items:center;gap:10px;padding:0 14px;background:var(--bg3);z-index:5}
+#pin.on{display:flex}
+#pin span{flex:1;color:var(--fg)}#pin span.err{color:var(--bad)}
+#pin input{width:130px;height:32px;padding:0 12px;border-radius:16px;border:1px solid var(--line);background:var(--bg);color:var(--fg);font:inherit;letter-spacing:.3em;text-align:center;outline:0;-webkit-user-select:text;user-select:text}
+#pin input:focus{border-color:var(--acc)}
+.pb{height:32px;padding:0 16px;border:0;border-radius:16px;cursor:pointer;font:inherit;font-weight:600;background:linear-gradient(135deg,var(--acc),var(--acc2));color:#07101a}
+.pb.g{background:transparent;color:var(--mut);font-weight:500}.pb.g:hover{color:var(--fg)}
+</style></head>
+<body>
+<div id="tabs"></div>
+<div id="bar">
+  <button class="btn" id="back" title="Back (Alt+←)"><svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg></button>
+  <button class="btn" id="fwd" title="Forward (Alt+→)"><svg viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></svg></button>
+  <button class="btn" id="reload" title="Reload (F5)"><svg viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-3-6.7"/><path d="M21 3v6h-6"/></svg></button>
+  <button class="btn" id="home" title="Home"><svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg></button>
+  <div id="omni">
+    <svg id="lock" viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+    <input id="url" spellcheck="false" autocomplete="off" placeholder="Search or enter a secure address">
+  </div>
+  <div class="chip" id="shield" title="Ads & trackers blocked on this page"><svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/></svg><b id="count">0</b></div>
+  <div class="chip" id="kid" title="Child Safety Mode"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><path d="M9 9h.01M15 9h.01"/></svg><span id="kidtxt">Child mode</span></div>
+  <div id="pin"><span id="pinmsg"></span><input id="pininp" type="password" inputmode="numeric" maxlength="8" autocomplete="off"><button class="pb" id="pinok">OK</button><button class="pb g" id="pincancel">Cancel</button></div>
+  <div id="prog"></div>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+const send=o=>window.ipc.postMessage(JSON.stringify(o));
+let S={tabs:[],active:0,url:"",loading:false,blocked:0,child:false},pinMode=null;
+const colors=["#7c5cff","#00d4ff","#2ee59d","#ffb020","#ff5c7a","#c77dff","#4cc9f0"];
+function host(u){try{return new URL(u).hostname.replace(/^www\./,"")}catch(e){return ""}}
+function colorFor(s){let h=0;for(const c of s)h=(h*31+c.charCodeAt(0))>>>0;return colors[h%colors.length]}
+function internal(u){return !u||u.startsWith("rb:")||u.indexOf("rb.localhost")>=0}
+function render(){
+  document.body.classList.toggle("child",S.child);
+  const t=$("tabs");t.innerHTML="";
+  S.tabs.forEach(tab=>{
+    const d=document.createElement("div");d.className="tab"+(tab.id===S.active?" active":"");
+    const h=internal(tab.url)?"":host(tab.url);
+    const name=tab.title||h||"New tab";
+    d.innerHTML='<span class="dot" style="background:'+colorFor(h||"new")+'"></span><span class="tt"></span><button class="x" title="Close tab">×</button>';
+    d.querySelector(".tt").textContent=name;
+    d.onclick=()=>{if(tab.id!==S.active)send({cmd:"switch_tab",id:tab.id})};
+    d.onauxclick=e=>{if(e.button===1)send({cmd:"close_tab",id:tab.id})};
+    d.querySelector(".x").onclick=e=>{e.stopPropagation();send({cmd:"close_tab",id:tab.id})};
+    t.appendChild(d);
+  });
+  const n=document.createElement("button");n.id="new";n.textContent="+";n.title="New tab (Ctrl+T)";n.onclick=()=>send({cmd:"new_tab"});t.appendChild(n);
+  if(document.activeElement!==$("url"))$("url").value=internal(S.url)?"":S.url.replace(/^https:\/\//,"").replace(/\/$/,"");
+  $("lock").style.display=internal(S.url)?"none":"block";
+  $("prog").classList.toggle("on",S.loading);
+  $("count").textContent=S.blocked;
+  $("kid").classList.toggle("on",S.child);
+  $("kidtxt").textContent=S.child?"Child mode ON":"Child mode";
+}
+window.ui={
+  update(s){S=s;render()},
+  pin(mode){pinMode=mode;$("pinmsg").className="";$("pinmsg").textContent=mode==="set"?"Create a 4–8 digit parent PIN to turn on Child Safety Mode":"Enter parent PIN to turn off Child Safety Mode";$("pininp").value="";$("pin").classList.add("on");$("pininp").focus()},
+  pinError(m){$("pinmsg").className="err";$("pinmsg").textContent=m;$("pininp").value="";$("pininp").focus()},
+  pinDone(){$("pin").classList.remove("on");pinMode=null}
+};
+function submitPin(){send({cmd:"child_pin",mode:pinMode,pin:$("pininp").value})}
+$("pinok").onclick=submitPin;
+$("pininp").onkeydown=e=>{if(e.key==="Enter")submitPin();if(e.key==="Escape")ui.pinDone()};
+$("pincancel").onclick=()=>ui.pinDone();
+$("back").onclick=()=>send({cmd:"back"});
+$("fwd").onclick=()=>send({cmd:"forward"});
+$("reload").onclick=()=>send({cmd:S.loading?"stop":"reload"});
+$("home").onclick=()=>send({cmd:"home"});
+$("kid").onclick=()=>send({cmd:"child_toggle"});
+$("url").onfocus=e=>e.target.select();
+$("url").onkeydown=e=>{if(e.key==="Enter"){send({cmd:"nav",url:e.target.value});e.target.blur()}if(e.key==="Escape"){e.target.blur();render()}};
+$("url").onblur=()=>render();
+document.addEventListener("keydown",e=>{
+  const c=e.ctrlKey||e.metaKey;
+  if(c&&e.key==="l"){e.preventDefault();$("url").focus()}
+  else if(c&&e.key==="t"){e.preventDefault();send({cmd:"new_tab"})}
+  else if(c&&e.key==="w"){e.preventDefault();send({cmd:"close_tab",id:S.active})}
+  else if(e.key==="F5"||(c&&e.key==="r")){e.preventDefault();send({cmd:"reload"})}
+  else if(e.altKey&&e.key==="ArrowLeft")send({cmd:"back"});
+  else if(e.altKey&&e.key==="ArrowRight")send({cmd:"forward"});
+});
+render();send({cmd:"ready"});
+</script></body></html>

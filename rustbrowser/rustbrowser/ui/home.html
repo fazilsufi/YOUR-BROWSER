@@ -1,0 +1,34 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>New tab</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+*{box-sizing:border-box;margin:0}
+html,body{height:100%}
+body{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:34px;color:#eceef7;font:15px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+ background:radial-gradient(900px 500px at 20% 10%,rgba(124,92,255,.28),transparent 60%),radial-gradient(800px 500px at 85% 90%,rgba(0,212,255,.2),transparent 60%),#0b0d13}
+h1{font-size:54px;font-weight:800;letter-spacing:-.03em;background:linear-gradient(135deg,#7c5cff,#00d4ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+p.tag{margin-top:-24px;color:#8b92ab}
+form{width:min(620px,88vw);display:flex;align-items:center;gap:12px;padding:0 22px;height:56px;border-radius:28px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);backdrop-filter:blur(10px);transition:all .2s}
+form:focus-within{border-color:#7c5cff;box-shadow:0 0 0 4px rgba(124,92,255,.22);background:rgba(255,255,255,.09)}
+svg{width:20px;height:20px;stroke:#8b92ab;fill:none;stroke-width:2;stroke-linecap:round}
+input{flex:1;border:0;outline:0;background:transparent;color:inherit;font:inherit;font-size:16px}
+input::placeholder{color:#8b92ab}
+.grid{display:grid;grid-template-columns:repeat(4,110px);gap:16px}
+.grid a{display:flex;flex-direction:column;align-items:center;gap:10px;padding:16px 8px;border-radius:16px;text-decoration:none;color:#c9cde0;font-size:13px;background:rgba(255,255,255,.04);border:1px solid transparent;transition:all .2s}
+.grid a:hover{background:rgba(255,255,255,.09);border-color:rgba(255,255,255,.12);transform:translateY(-3px)}
+.grid i{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;font-style:normal;font-weight:700;font-size:18px;color:#fff}
+.feat{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;max-width:620px}
+.feat span{padding:6px 12px;border-radius:14px;font-size:12px;color:#9fe9c8;background:rgba(46,229,157,.08);border:1px solid rgba(46,229,157,.18)}
+@media(max-width:560px){.grid{grid-template-columns:repeat(2,110px)}h1{font-size:40px}}
+</style></head><body>
+<div style="text-align:center"><h1>Rust Browser</h1></div>
+<p class="tag">Fast. Private. Secure by default.</p>
+<form action="https://duckduckgo.com/" method="get"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg><input name="q" placeholder="Search the web securely" autofocus autocomplete="off"></form>
+<div class="grid">
+ <a href="https://en.wikipedia.org/"><i style="background:#555">W</i>Wikipedia</a>
+ <a href="https://www.khanacademy.org/"><i style="background:#14bf96">K</i>Khan Academy</a>
+ <a href="https://www.rust-lang.org/"><i style="background:#b7410e">R</i>Rust</a>
+ <a href="https://github.com/"><i style="background:#6e40c9">G</i>GitHub</a>
+</div>
+<div class="feat"><span>🔒 HTTPS only</span><span>🛡 Ads &amp; trackers blocked</span><span>🚫 Adult sites blocked</span><span>👶 Child Safety Mode</span></div>
+</body></html>
